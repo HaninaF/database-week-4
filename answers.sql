@@ -1,40 +1,19 @@
---question 1
-SELECT 
-checkNumber,
-paymentDate,
-amount
- FROM 
- payments
- --question 2
- SELECT 
-orderDate,
-requiredDate,
-status
- FROM 
- orders
- ORDER BY
- orderdate DESC
- --question 3
- SELECT 
-firstName,
-lastName,
-email
- FROM 
- employees
- WHERE
- jobTitle="sales Rep"
- ORDER BY
- employeeNumber DESC
- -- question 4
- USE salesdb;
-SELECT * FROM offices;
---question 5
-USE salesdb;
-SELECT
-productName,
-quantityInStock
-FROM
-products
-ORDER BY
-buyPrice ASC
-LIMIT 5
+
+-- WEEK 3
+-- question 1
+CREATE TABLE student(
+id INT AUTO_INCREMENT PRIMARY KEY,
+fullName VARCHAR(100) NOT NULL,
+age INT NOT NULL
+);
+-- question 2
+INSERT INTO student(fullName, age) VALUES
+('Holden Johns', 20),
+('Ivy Smith', 25),
+('Abby Johnson', 19),
+('Liam Brown', 24),
+('Myra White', 22);
+-- question 3
+UPDATE student
+SET age = 20
+WHERE id = 2;
