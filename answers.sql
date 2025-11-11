@@ -1,19 +1,42 @@
 
 -- WEEK 3
 -- question 1
-CREATE TABLE student(
-id INT AUTO_INCREMENT PRIMARY KEY,
-fullName VARCHAR(100) NOT NULL,
-age INT NOT NULL
-);
+SELECT 
+    paymentDate,
+    SUM(amount) AS total_amount
+FROM
+    payments
+GROUP BY
+    paymentDate
+ORDER BY
+    paymentDate DESC
+LIMIT
+    5;
 -- question 2
-INSERT INTO student(fullName, age) VALUES
-('Holden Johns', 20),
-('Ivy Smith', 25),
-('Abby Johnson', 19),
-('Liam Brown', 24),
-('Myra White', 22);
+SELECT 
+    customerName,
+    country,
+    AVG(creditLimit) AS average_credit_limit
+FROM
+    customers
+GROUP BY
+    customerName,
+    country;
 -- question 3
-UPDATE student
-SET age = 20
-WHERE id = 2;
+SELECT 
+    productCode,
+    quantityOrdered,
+    SUM(priceEach*quantityOrdered) AS total_price
+FROM
+    orderdetails
+GROUP BY
+    productCode,
+    quantityOrdered;
+-- question 4
+SELECT 
+    checkNumber,
+    MAX(amount) AS highest_amount
+FROM
+    payments
+GROUP BY
+    checkNumber;
